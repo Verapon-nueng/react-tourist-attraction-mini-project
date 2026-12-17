@@ -1,6 +1,7 @@
 import { ExternalLink } from "./ExternalLink";
 import { truncateText } from "../utils/truncateText";
 import { TagList } from "./TagList";
+import { CopyLinkButton } from "./CopyLinkButton";
 
 const DESCRIPTION_MAX_LENGTH = 100;
 
@@ -33,15 +34,19 @@ export function TripCard({ trip, onTagClick }) {
 
         <TagList tags={trip.tags} onTagClick={onTagClick} />
 
-        <div className="flex gap-4">
-          {previewPhotos.map((photo) => (
-            <img
-              key={photo}
-              src={photo}
-              alt={`ภาพประกอบ ${trip.title}`}
-              className="h-24 w-24 rounded-2xl object-cover"
-            />
-          ))}
+        <div className="flex items-end justify-between gap-4">
+          <div className="flex gap-4">
+            {previewPhotos.map((photo) => (
+              <img
+                key={photo}
+                src={photo}
+                alt={`ภาพประกอบ ${trip.title}`}
+                className="h-24 w-24 rounded-2xl object-cover"
+              />
+            ))}
+          </div>
+
+          <CopyLinkButton url={trip.url} />
         </div>
       </div>
     </article>
