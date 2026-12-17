@@ -3,6 +3,7 @@ import { useTrips } from "./hooks/useTrips";
 import { useState } from "react";
 import { SearchBar } from "./component/SearchBar";
 import { TripCard } from "./component/TripCard";
+import { addKeyword } from "./utils/addKeyword";
 
 function App() {
   const [keywords, setKeywords] = useState("");
@@ -11,7 +12,7 @@ function App() {
   const isEmpty = !isLoading && !errorMessage && trips.length === 0;
 
   function handleTagClick(tag) {
-    console.log("clicked tag:", tag);
+    setKeywords((currentKeywords) => addKeyword(currentKeywords, tag));
   }
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
