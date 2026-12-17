@@ -10,6 +10,9 @@ function App() {
 
   const isEmpty = !isLoading && !errorMessage && trips.length === 0;
 
+  function handleTagClick(tag) {
+    console.log("clicked tag:", tag);
+  }
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
       <h1 className="mb-8 text-center text-6xl font-semibold text-sky-500">
@@ -28,7 +31,7 @@ function App() {
 
       <section className="mt-12 flex flex-col gap-12">
         {trips.map((trip) => (
-          <TripCard key={trip.eid} trip={trip} />
+          <TripCard key={trip.eid} trip={trip} onTagClick={handleTagClick} />
         ))}
       </section>
     </main>

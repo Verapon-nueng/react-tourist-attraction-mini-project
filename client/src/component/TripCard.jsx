@@ -1,9 +1,10 @@
 import { ExternalLink } from "./ExternalLink";
 import { truncateText } from "../utils/truncateText";
+import { TagList } from "./TagList";
 
 const DESCRIPTION_MAX_LENGTH = 100;
 
-export function TripCard({ trip }) {
+export function TripCard({ trip, onTagClick }) {
   const [mainPhoto, ...otherPhotos] = trip.photos;
   const previewPhotos = otherPhotos.slice(0, 3);
 
@@ -25,13 +26,12 @@ export function TripCard({ trip }) {
 
         <p className="text-gray-500">
           {truncateText(trip.description, DESCRIPTION_MAX_LENGTH)}{" "}
-          <ExternalLink
-            href={trip.url}
-            className="text-sky-600 underline"
-          >
+          <ExternalLink href={trip.url} className="text-sky-600 underline">
             อ่านต่อ
           </ExternalLink>
         </p>
+
+        <TagList tags={trip.tags} onTagClick={onTagClick} />
 
         <div className="flex gap-4">
           {previewPhotos.map((photo) => (
